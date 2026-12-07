@@ -215,12 +215,12 @@
     <div class="cartao">
       <strong>8. Responsável pelo barulho (opcional)</strong>
       <label>Você sabe quem é o responsável (dono, gerente, organizador, morador)?</label>
-      <div class="aviso">Pode preencher mesmo sem se identificar na seção 7. O nome só é aceito junto com um telefone, WhatsApp ou e-mail de contato.</div>
-      <label>Nome ou apelido</label>
+      <div class="aviso">Os dados pedidos aqui são da pessoa responsável pelo barulho, não os seus. Você pode preencher mesmo sem se identificar na seção 7. Basta informar o que souber: nome ou apelido, telefone ou WhatsApp, ou e-mail.</div>
+      <label>Nome ou apelido do responsável</label>
       <input type="text" id="envolvidoNome" maxlength="120">
-      <label>Telefone ou WhatsApp</label>
+      <label>Telefone ou WhatsApp do responsável</label>
       <input type="tel" id="envolvidoTelefone" maxlength="40">
-      <label>E-mail</label>
+      <label>E-mail do responsável</label>
       <input type="email" id="envolvidoEmail" maxlength="120">
       <div class="aviso">Estes dados são sigilosos. Serão vistos apenas pelo Coletivo e repassados somente às autoridades competentes, para que possam averiguar a ocorrência. Nunca serão publicados no mapa, no site ou nos relatórios públicos. O que você informa é um relato não verificado. Indique apenas pessoas que realmente tenham relação com o fato: acusar alguém falsamente pode gerar responsabilidade legal.</div>
     </div>
@@ -607,9 +607,6 @@
     const envNome = document.getElementById('envolvidoNome').value.trim();
     const envTel = document.getElementById('envolvidoTelefone').value.trim();
     const envEmail = document.getElementById('envolvidoEmail').value.trim();
-    if (envNome && !envTel && !envEmail) {
-      return mostrarErro('Para informar o responsável pelo barulho, preencha também um telefone, WhatsApp ou e-mail de contato.');
-    }
     if (envEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(envEmail)) {
       return mostrarErro('O e-mail do responsável parece estar incorreto. Confira e tente de novo.');
     }
